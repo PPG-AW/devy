@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/*
+ * Font stack bulat & ceria tanpa unduhan jaringan, agar build dan tampilan
+ * tetap stabil walaupun layanan Google Fonts tidak dapat diakses.
+ */
+@theme {
+  --font-display: "Baloo 2", "Comic Sans MS", ui-rounded, "Segoe UI Rounded",
+    "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Varela Round", system-ui, sans-serif;
+  --font-sans: ui-rounded, "Segoe UI Rounded", "SF Pro Rounded", "Nunito",
+    "Trebuchet MS", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+  font-weight: 800;
+}
+
+textarea,
+input,
+button {
+  font-family: inherit;
+}
+
+/* ====== Animasi ornamen ====== */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(6deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: translateX(0) rotate(-8deg); }
+  50% { transform: translateX(16px) rotate(8deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 0.9; transform: scale(1.25); }
+}
+@keyframes blobmove {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.12); }
+  66% { transform: translate(-30px, 25px) scale(0.92); }
+}
+@keyframes popin {
+  0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rainbowtext {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes bobbing {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ====== Animasi karakter hewan umpan balik ====== */
+@keyframes hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-12px) scale(1.04); }
+  55% { transform: translateY(0) scale(0.98); }
+  75% { transform: translateY(-5px) scale(1.01); }
+}
+/* Sedih ringan lalu bangkit lagi bersemangat */
+@keyframes tilt {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-7deg) translateY(3px); }
+  50% { transform: rotate(5deg) translateY(2px); }
+  80% { transform: rotate(0deg) translateY(-5px); }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes confettifall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(160px) rotate(540deg); opacity: 0; }
+}
+@keyframes feedbackin {
+  0% { opacity: 0; transform: scale(0.85) translateY(12px); }
+  60% { transform: scale(1.03) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.anim-hop { animation: hop 1.6s ease-in-out infinite; transform-origin: center bottom; }
+.anim-tilt { animation: tilt 2.6s ease-in-out infinite; transform-origin: center bottom; }
+.anim-wave { animation: wave 0.7s ease-in-out infinite; transform-origin: 97px 88px; }
+.anim-confetti { animation: confettifall 1.5s ease-in forwards; top: 0; }
+.anim-feedback { animation: feedbackin 0.45s cubic-bezier(0.34, 1.3, 0.64, 1) both; }
+
+.anim-float { animation: floaty 6s ease-in-out infinite; }
+.anim-float-slow { animation: floaty 9s ease-in-out infinite; }
+.anim-sway { animation: sway 7s ease-in-out infinite; }
+.anim-twinkle { animation: twinkle 3.5s ease-in-out infinite; }
+.anim-blob { animation: blobmove 18s ease-in-out infinite; }
+.anim-blob-2 { animation: blobmove 24s ease-in-out infinite reverse; }
+.anim-pop { animation: popin 0.5s ease-out both; }
+.anim-wiggle { animation: wiggle 2.2s ease-in-out infinite; }
+.anim-bob { animation: bobbing 3s ease-in-out infinite; }
+
+.rainbow-text {
+  background: linear-gradient(90deg, #fde047, #f472b6, #38bdf8, #a78bfa, #34d399, #fde047);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowtext 6s linear infinite;
+}
+
+/* ====== Logo teks "RuangMatika" — efek timbul 3D ======
+   Dua lapis: lapisan belakang membentuk ketebalan (extrusi) memakai
+   text-shadow bertingkat, lapisan depan memberi gradasi + highlight.
+   Dibuat sebagai pseudo-element agar posisi & tata letak tidak berubah. */
+.logo-3d {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.012em;
+  /* Gradasi identitas: kuning keemasan → putih → biru langit */
+  background: linear-gradient(170deg, #fffbe8 0%, #fde68a 26%, #fbbf24 48%, #ffffff 62%, #7dd3fc 84%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Ketebalan 3D + bayangan lembut di bawahnya */
+  filter:
+    drop-shadow(0 1px 0 rgba(180, 83, 9, 0.55))
+    drop-shadow(0 2px 0 rgba(146, 64, 14, 0.45))
+    drop-shadow(0 3px 0 rgba(120, 53, 15, 0.35))
+    drop-shadow(0 4px 0 rgba(88, 39, 12, 0.28))
+    drop-shadow(0 7px 10px rgba(12, 10, 45, 0.55));
+}
+
+/* Lapisan highlight tipis di tepi atas huruf agar terkesan memantulkan cahaya */
+.logo-3d::after {
+  content: attr(data-teks);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 45%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+}
+
+/* Versi besar pada layar pembuka: kedalaman sedikit ditambah */
+.logo-3d-xl {
+  filter:
+    drop-shadow(0 2px 0 rgba(180, 83, 9, 0.6))
+    drop-shadow(0 4px 0 rgba(146, 64, 14, 0.5))
+    drop-shadow(0 6px 0 rgba(120, 53, 15, 0.4))
+    drop-shadow(0 8px 0 rgba(88, 39, 12, 0.3))
+    drop-shadow(0 14px 22px rgba(12, 10, 45, 0.6));
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.5), 0 18px 40px -14px rgba(167, 139, 250, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
